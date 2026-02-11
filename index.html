@@ -4,8 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Will You Be My Valentine? | Interactive Proposal ❤️</title>
+    
+    <!-- Heart Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>❤️</text></svg>">
+    
+    <!-- Font Awesome for icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
     <style>
         :root {
             --primary-color: #ff4d6d;
@@ -15,6 +23,7 @@
             --light-color: #fff0f3;
             --success-color: #38b000;
             --danger-color: #ff6d00;
+            --donation-color: #00457C;
             --shadow: 0 20px 60px rgba(255, 77, 109, 0.3);
             --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             --border-radius: 24px;
@@ -202,6 +211,15 @@
             border: 3px solid rgba(255, 255, 255, 0.5);
         }
 
+        .btn-donate {
+            background: linear-gradient(135deg, var(--donation-color), #0070ba);
+            color: white;
+            border: 3px solid rgba(255, 255, 255, 0.5);
+            padding: 18px 40px;
+            font-size: 1.5rem;
+            min-width: 200px;
+        }
+
         .btn:hover {
             transform: translateY(-10px) scale(1.05);
             box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
@@ -281,6 +299,115 @@
             transform: translateY(0);
         }
 
+        /* PayPal Donation Section */
+        .donation-section {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 40px 30px;
+            border-radius: var(--border-radius);
+            margin-top: 50px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            border: 2px solid rgba(0, 69, 124, 0.1);
+            text-align: center;
+        }
+
+        .donation-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.8rem;
+            color: var(--donation-color);
+            margin-bottom: 20px;
+        }
+
+        .donation-text {
+            font-size: 1.2rem;
+            color: #555;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            line-height: 1.6;
+        }
+
+        .donation-options {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .donation-amount {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            width: 140px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .donation-amount:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 69, 124, 0.2);
+            border-color: var(--donation-color);
+        }
+
+        .donation-amount.selected {
+            border-color: var(--donation-color);
+            background: rgba(0, 69, 124, 0.05);
+        }
+
+        .donation-price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--donation-color);
+            margin-bottom: 10px;
+        }
+
+        .donation-label {
+            font-size: 1rem;
+            color: #666;
+        }
+
+        .paypal-form {
+            margin-top: 30px;
+            padding: 20px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .custom-amount {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .custom-amount input {
+            padding: 12px 20px;
+            font-size: 1.2rem;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            width: 200px;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .custom-amount input:focus {
+            outline: none;
+            border-color: var(--donation-color);
+            box-shadow: 0 0 0 3px rgba(0, 69, 124, 0.1);
+        }
+
+        .donation-note {
+            font-size: 0.9rem;
+            color: #888;
+            margin-top: 15px;
+            font-style: italic;
+        }
+
         .footer {
             margin-top: 80px;
             color: #888;
@@ -330,6 +457,7 @@
             h1 { font-size: 3.8rem; }
             .question-text { font-size: 3.2rem; }
             .btn { padding: 22px 50px; font-size: 1.6rem; min-width: 220px; }
+            .donation-title { font-size: 2.4rem; }
         }
 
         @media (max-width: 768px) {
@@ -341,6 +469,9 @@
             .buttons-container { gap: 30px; }
             .stat-box { min-width: 180px; padding: 20px; }
             .stat-value { font-size: 2.8rem; }
+            .donation-title { font-size: 2.2rem; }
+            .donation-options { gap: 20px; }
+            .donation-amount { width: 120px; padding: 15px; }
         }
 
         @media (max-width: 576px) {
@@ -352,6 +483,9 @@
             .buttons-container { gap: 20px; }
             .stat-box { min-width: 100%; }
             .heart-icon { font-size: 60px; }
+            .donation-title { font-size: 1.8rem; }
+            .donation-amount { width: 100px; padding: 12px; }
+            .donation-price { font-size: 1.6rem; }
         }
 
         /* Accessibility */
@@ -424,6 +558,58 @@
                     <!-- Dynamic message will appear here -->
                 </div>
             </section>
+            
+            <!-- PayPal Donation Section -->
+           
+            <section class="donation-section" aria-labelledby="donation-heading">
+                <h2 id="donation-heading" class="donation-title">Buy Me a Coffee ❤️</h2>
+                <p class="donation-text">
+                    If you enjoyed this Valentine's Day proposal and would like to support my work, 
+                    consider buying me a coffee! Your support helps me create more romantic projects like this one.
+                </p>
+                
+                <div class="donation-options">
+                    <div class="donation-amount" data-amount="3">
+                        <div class="donation-price">$3</div>
+                        <div class="donation-label">Small Coffee</div>
+                    </div>
+                    <div class="donation-amount selected" data-amount="5">
+                        <div class="donation-price">$5</div>
+                        <div class="donation-label">Regular Coffee</div>
+                    </div>
+                    <div class="donation-amount" data-amount="10">
+                        <div class="donation-price">$10</div>
+                        <div class="donation-label">Large Coffee</div>
+                    </div>
+                    <div class="donation-amount" data-amount="20">
+                        <div class="donation-price">$20</div>
+                        <div class="donation-label">Coffee & Pastry</div>
+                    </div>
+                </div>
+                
+                <div class="custom-amount">
+                    <input type="number" id="customAmount" placeholder="Custom amount ($)" min="1" step="0.01">
+                    <button class="btn btn-donate" id="customDonateBtn">
+                        <i class="fas fa-mug-hot"></i> Custom
+                    </button>
+                </div>
+                
+                <!-- PAYPAL FORM WITH YOUR EMAIL -->
+                <form class="paypal-form" action="https://www.paypal.com/donate" method="post" target="_blank">
+                    <input type="hidden" name="business" value="manwithheadache@gmail.com">
+                    <input type="hidden" name="no_recurring" value="1">
+                    <input type="hidden" name="currency_code" value="USD">
+                    <input type="hidden" name="amount" id="paypalAmount" value="5.00">
+                    
+                    <button type="submit" class="btn btn-donate" id="paypalDonateBtn">
+                        <i class="fab fa-paypal"></i> Donate with PayPal
+                    </button>
+                    
+                    <p class="donation-note">
+                        You'll be redirected to PayPal to complete your donation. Thank you for your support! ❤️
+                    </p>
+                </form>
+            </section>
         </main>
         
         <footer class="footer" role="contentinfo">
@@ -444,7 +630,12 @@
                 yesCount: document.getElementById('yesCount'),
                 clickStrength: document.getElementById('clickStrength'),
                 timeSpent: document.getElementById('timeSpent'),
-                container: document.querySelector('.container')
+                container: document.querySelector('.container'),
+                donationAmounts: document.querySelectorAll('.donation-amount'),
+                customAmount: document.getElementById('customAmount'),
+                customDonateBtn: document.getElementById('customDonateBtn'),
+                paypalAmount: document.getElementById('paypalAmount'),
+                paypalDonateBtn: document.getElementById('paypalDonateBtn')
             };
             
             // App State
@@ -454,7 +645,8 @@
                 startTime: Date.now(),
                 noBtnMoves: 0,
                 loveStrength: 0,
-                currentMessageIndex: 0
+                currentMessageIndex: 0,
+                selectedAmount: 5.00
             };
             
             // Messages database
@@ -514,6 +706,15 @@
                     
                     this.playNote(392, 0.1); // G4
                     setTimeout(() => this.playNote(440, 0.1), 200); // A4
+                },
+                
+                playCashSound() {
+                    if (!this.audioContext) return;
+                    
+                    const notes = [523.25, 659.25]; // C, E
+                    notes.forEach((note, index) => {
+                        setTimeout(() => this.playNote(note, 0.3, 'triangle'), index * 150);
+                    });
                 }
             };
             
@@ -553,7 +754,7 @@
                     }
                 },
                 
-                addExplosion(x, y, count = 20) {
+                addExplosion(x, y, count = 20, color = null) {
                     for (let i = 0; i < count; i++) {
                         this.particles.push({
                             x,
@@ -561,7 +762,7 @@
                             size: Math.random() * 8 + 4,
                             speedX: Math.random() * 6 - 3,
                             speedY: Math.random() * 6 - 3,
-                            color: `rgba(255, ${Math.floor(Math.random() * 100 + 100)}, ${Math.floor(Math.random() * 100 + 150)}, 0.8)`,
+                            color: color || `rgba(255, ${Math.floor(Math.random() * 100 + 100)}, ${Math.floor(Math.random() * 100 + 150)}, 0.8)`,
                             shape: 'heart',
                             life: 60
                         });
@@ -643,20 +844,20 @@
                 container: document.getElementById('confetti-container'),
                 confettiPieces: [],
                 
-                createConfetti(count = 100) {
+                createConfetti(count = 100, color = null) {
                     for (let i = 0; i < count; i++) {
                         const confetti = document.createElement('div');
                         confetti.className = 'confetti';
                         
                         // Random styles
                         const size = Math.random() * 20 + 10;
-                        const color = `hsl(${Math.random() * 360}, 100%, 70%)`;
+                        const confettiColor = color || `hsl(${Math.random() * 360}, 100%, 70%)`;
                         
                         confetti.style.cssText = `
                             position: absolute;
                             width: ${size}px;
                             height: ${size}px;
-                            background: ${color};
+                            background: ${confettiColor};
                             top: -50px;
                             left: ${Math.random() * 100}vw;
                             border-radius: ${Math.random() > 0.5 ? '50%' : '0'};
@@ -699,6 +900,92 @@
                         }
                     });
                     this.confettiPieces = [];
+                }
+            };
+            
+            // Donation System
+            const DonationSystem = {
+                init() {
+                    // Set up donation amount selection
+                    elements.donationAmounts.forEach(amount => {
+                        amount.addEventListener('click', () => {
+                            // Remove selected class from all amounts
+                            elements.donationAmounts.forEach(a => a.classList.remove('selected'));
+                            
+                            // Add selected class to clicked amount
+                            amount.classList.add('selected');
+                            
+                            // Update selected amount
+                            state.selectedAmount = parseFloat(amount.getAttribute('data-amount'));
+                            elements.paypalAmount.value = state.selectedAmount.toFixed(2);
+                            
+                            // Clear custom amount input
+                            elements.customAmount.value = '';
+                            
+                            // Visual feedback
+                            this.animateDonationSelection(amount);
+                        });
+                    });
+                    
+                    // Custom amount button
+                    elements.customDonateBtn.addEventListener('click', () => {
+                        const customValue = parseFloat(elements.customAmount.value);
+                        
+                        if (customValue && customValue >= 1) {
+                            // Update selected amount
+                            state.selectedAmount = customValue;
+                            elements.paypalAmount.value = state.selectedAmount.toFixed(2);
+                            
+                            // Remove selection from preset amounts
+                            elements.donationAmounts.forEach(a => a.classList.remove('selected'));
+                            
+                            // Visual feedback
+                            this.animateDonationSelection(elements.customDonateBtn);
+                            
+                            // Show confirmation
+                            showMessage(`Thank you! Your donation of $${customValue.toFixed(2)} will be processed through PayPal. ❤️`);
+                            
+                            // Create celebration effect
+                            ParticleSystem.addExplosion(
+                                elements.customDonateBtn.getBoundingClientRect().left + elements.customDonateBtn.offsetWidth / 2,
+                                elements.customDonateBtn.getBoundingClientRect().top + elements.customDonateBtn.offsetHeight / 2,
+                                20,
+                                'rgba(0, 69, 124, 0.8)'
+                            );
+                            
+                            // Play sound
+                            SoundManager.playCashSound();
+                        } else {
+                            showMessage("Please enter a valid amount (minimum $1).");
+                        }
+                    });
+                    
+                    // PayPal donate button feedback
+                    elements.paypalDonateBtn.addEventListener('click', (e) => {
+                        // Don't prevent default - let the form submit
+                        showMessage(`Thank you for your generous donation of $${state.selectedAmount.toFixed(2)}! You'll be redirected to PayPal. ❤️`);
+                        
+                        // Create celebration effect
+                        ParticleSystem.addExplosion(
+                            elements.paypalDonateBtn.getBoundingClientRect().left + elements.paypalDonateBtn.offsetWidth / 2,
+                            elements.paypalDonateBtn.getBoundingClientRect().top + elements.paypalDonateBtn.offsetHeight / 2,
+                            30,
+                            'rgba(0, 69, 124, 0.8)'
+                        );
+                        
+                        ConfettiSystem.createConfetti(30, '#00457C');
+                        
+                        // Play sound
+                        SoundManager.playCashSound();
+                        SoundManager.playSuccessChord();
+                    });
+                },
+                
+                animateDonationSelection(element) {
+                    element.style.transform = 'scale(1.1)';
+                    setTimeout(() => {
+                        element.style.transform = 'scale(1)';
+                    }, 200);
                 }
             };
             
@@ -855,6 +1142,7 @@
                 // Initialize systems
                 SoundManager.init();
                 ParticleSystem.init();
+                DonationSystem.init();
                 
                 // Set up event listeners
                 elements.yesBtn.addEventListener('click', handleYesClick);
@@ -880,6 +1168,9 @@
                         handleNoClick();
                     }
                 });
+                
+                // Auto-select the middle donation amount
+                elements.donationAmounts[1].classList.add('selected');
             };
             
             // Public API
